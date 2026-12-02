@@ -3,3 +3,9 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# ESPHome
+esphome/secrets.yaml
+esphome/.esphome/
+__pycache__/
+.DS_Store
