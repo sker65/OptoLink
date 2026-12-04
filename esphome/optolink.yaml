@@ -41,7 +41,6 @@ wifi:
   password: !secret wifi_password
   ap:
     ssid: "${name}-config"
-    password: !secret ap_password
 
 captive_portal:
 
@@ -55,8 +54,6 @@ web_server:
 # Bewusst keine `api:` – sonst rebootet der Knoten, wenn HA sich nicht per API verbindet.
 mqtt:
   broker: !secret mqtt_broker
-  username: !secret mqtt_username
-  password: !secret mqtt_password
   topic_prefix: ${mqtt_prefix}
   discovery: true
   discovery_retain: true

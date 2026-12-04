@@ -186,7 +186,8 @@ void OptolinkP300::_send() {
     _rcvLen = 8 + length;
   }
   buff[total - 1] = calcChecksum(buff, total);
-  ESP_LOGD(TAG, "TX %s %s", dp->write ? "WRITE" : "READ", format_hex_pretty(buff, total).c_str());
+  char hexbuf[format_hex_pretty_size(sizeof(buff))];
+  ESP_LOGD(TAG, "TX %s %s", dp->write ? "WRITE" : "READ", format_hex_pretty_to(hexbuf, sizeof(hexbuf), buff, total, ' '));
   _uart->write_array(buff, total);
   _rcvBufferLen = 0;
   _lastMillis = millis();
@@ -223,7 +224,8 @@ void OptolinkP300::_receive() {
     _rcvBuffer[_rcvBufferLen++] = b;
   }
   if (_rcvBufferLen > 0 && _rcvBufferLen >= _rcvLen) {  // message complete, check message
-    ESP_LOGD(TAG, "RX %s", format_hex_pretty(_rcvBuffer, _rcvBufferLen).c_str());
+    char hexbuf[format_hex_pretty_size(sizeof(_rcvBuffer))];
+    ESP_LOGD(TAG, "RX %s", format_hex_pretty_to(hexbuf, sizeof(hexbuf), _rcvBuffer, _rcvBufferLen, ' '));
     if (_rcvBufferLen != _rcvLen || _rcvBuffer[1] != (_rcvLen - 3)) {  // check for message length
       ESP_LOGW(TAG, "RX length error");
       _tryOnError(LENGTH);
